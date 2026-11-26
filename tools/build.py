@@ -373,6 +373,12 @@ class Builder:
             flags.append("-g")
         flags.append("-I" + FRAMEWORK_DIR)
         flags.append("-I" + os.path.join(self.project, "src"))
+        # Optional per-project extra flags: one per line in <project>/build.flags (# comments allowed),
+        # appended after -O2 so they can raise the optimisation level.
+        extra = os.path.join(self.project, "build.flags")
+        if os.path.isfile(extra):
+            with open(extra, encoding="utf-8") as fh:
+                flags += [ln.strip() for ln in fh if ln.strip() and not ln.strip().startswith("#")]
         for d in self.args.define or []:
             flags.append("-D" + d)
         return flags

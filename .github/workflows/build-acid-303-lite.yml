@@ -1,0 +1,27 @@
+name: Build Acid 303 Lite
+
+on:
+  push:
+    branches: [acid-303-lite]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build Acid 303 Lite for MPC (arm32 + arm64 + native) and validate
+        run: python tools/build.py "plugins/Acid 303 Lite"
+      - name: Run the host simulator test
+        run: .sdk-tools/host_sim "plugins/Acid 303 Lite/build/native/acid-303-lite.so" test --seconds 3 --notes 36,38,43
+      - name: Package
+        run: python tools/package.py "plugins/Acid 303 Lite"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RS-VST-Acid-303-Lite
+          path: |
+            plugins/Acid 303 Lite/build/RS - VST - Acid 303 Lite
+            plugins/Acid 303 Lite/dist/*.zip
