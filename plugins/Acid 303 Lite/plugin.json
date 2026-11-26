@@ -1,0 +1,17 @@
+{
+  "name": "Acid 303 Lite",
+  "manufacturer": "RS",
+  "version": "1.0.0",
+  "format": "vst2",
+  "kind": "instrument",
+  "uid": "RdEE",
+  "numInputs": 0,
+  "numOutputs": 2,
+  "category": "Synth",
+  "file32": "VST/acid-303-lite-arm32.so",
+  "file64": "VST/acid-303-lite-arm64.so",
+  "description": "Acid 303 Lite: a circuit-modelled TB-303 bass synth (voice from Lemus, AGPL-3.0). One page of controls, no Devil Fish mods.",
+  "author": "RS",
+  "url": "",
+  "license": "AGPL-3.0-only"
+}

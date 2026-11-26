@@ -1,0 +1,21 @@
+{
+  "kit": { "theme": "mono", "accent": "ff2a2c30" },
+  "pages": [
+    { "name": "303",
+      "controls": [
+        { "param": "Cut Off",     "widget": "knob" },
+        { "param": "Resonance",   "widget": "knob" },
+        { "param": "Env Mod",     "widget": "knob" },
+        { "param": "Decay",       "widget": "knob" },
+        { "param": "Accent",      "widget": "knob" },
+        { "param": "Tune",        "widget": "knob", "polarity": "bipolar" },
+        { "param": "Volume",      "widget": "fader" },
+        { "param": "Waveform",    "widget": "switch" },
+        { "param": "Accent Hold", "widget": "switch" },
+        { "param": "Quality",     "widget": "switch" },
+        { "widget": "empty" },
+        { "widget": "empty" }
+      ] }
+  ],
+  "style": { "background": "ff9ea1a6", "accent": "ff2a2c30", "text": "ff111214", "muted": "ff33353a" }
+}
