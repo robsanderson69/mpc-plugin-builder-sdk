@@ -1,0 +1,44 @@
+name: Build Acid 303 Lite (official inmusic-software SDK)
+
+on:
+  push:
+    branches: [acid-303-lite]
+    paths: [".github/workflows/build-acid-303-lite-official.yml"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Official SDK, unmodified
+        run: git clone https://github.com/inmusic-software/mpc-plugin-builder-sdk.git sdk && git -C sdk log --oneline -1
+      - name: Plugin source (lite-no-devilfish)
+        run: git clone --branch lite-no-devilfish https://github.com/robsanderson69/mpc-vst-acid303.git src303 && git -C src303 log --oneline -1
+      - name: Wrapper project from the fork
+        uses: actions/checkout@v4
+        with:
+          path: fork
+          ref: acid-303-lite
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Assemble project (no build.flags, official build.py untouched)
+        run: |
+          P="sdk/plugins/Acid 303 Lite"
+          mkdir -p "$P/src"
+          cp -r "fork/plugins/Acid 303 Lite/." "$P/"
+          rm -f "$P/build.flags"
+          for f in voice.cpp voice.h oversampler.cpp oversampler.h midi.h; do cp "src303/src/lemus/$f" "$P/src/$f"; done
+          git -C sdk status --short tools | wc -l
+      - name: Build (arm32 + arm64 + native) and validate
+        run: cd sdk && python tools/build.py "plugins/Acid 303 Lite"
+      - name: Host simulator test
+        run: cd sdk && .sdk-tools/host_sim "plugins/Acid 303 Lite/build/native/acid-303-lite.so" test --seconds 3 --notes 36,38,43
+      - name: Package
+        run: cd sdk && python tools/package.py "plugins/Acid 303 Lite"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RS-VST-Acid-303-Lite-official-sdk
+          path: |
+            sdk/plugins/Acid 303 Lite/build/RS - VST - Acid 303 Lite
+            sdk/plugins/Acid 303 Lite/dist/*.zip
